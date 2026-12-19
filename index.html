@@ -1,417 +1,193 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>NEXA BANK</title>
-    <style>
-        :root {
-            --bg-main: #0a0b0e;
-            --bg-card: #181b22;
-            --bg-card-hover: #21252f;
-            --accent-red: #e11d48;
-            --accent-green: #34d399;
-            --text-white: #ffffff;
-            --text-gray: #8b949e;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: #000; color: var(--text-white); display: flex; justify-content: center; min-height: 100vh; }
-        .app-container { width: 100%; max-width: 430px; background: var(--bg-main); min-height: 100vh; position: relative; padding-bottom: 90px; }
-
-        .header-bg { background: linear-gradient(180deg, #c81e2b 0%, #7a1018 45%, var(--bg-main) 100%); padding: 20px 20px 30px; }
-        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
-        .brand-logo { width: 38px; height: 38px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #c81e2b; font-size: 20px; overflow: hidden; }
-        .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-        .admin-badge { background: #fbbf24; color: #000; font-size: 9px; font-weight: 800; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
-        .top-actions { display: flex; gap: 12px; }
-        .icon-btn { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; font-size: 18px; }
-        .notification-dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; background: #000; border-radius: 50%; border: 2px solid #e11d48; }
-
-        .balance-card { background: linear-gradient(145deg, #161920, #0d1015); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 24px; cursor: pointer; }
-        .balance-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .balance-label { color: var(--text-gray); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
-        .badge-premier { background: rgba(225,29,72,0.15); border: 1px solid rgba(225,29,72,0.4); color: #fb7185; font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 8px; }
-        .card-number { font-size: 14px; letter-spacing: 2px; color: #d1d5db; margin-bottom: 18px; }
-        .balance-amount { font-size: 38px; font-weight: 800; margin-bottom: 8px; }
-        .balance-trend { color: var(--accent-green); font-size: 13px; font-weight: 600; }
-
-        .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 20px; margin: 10px 0 28px; }
-        .action-box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.04); border-radius: 18px; padding: 16px 6px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: white; cursor: pointer; }
-        .action-icon-wrapper { width: 44px; height: 44px; border-radius: 14px; background: rgba(225,29,72,0.15); display: flex; align-items: center; justify-content: center; color: #f43f5e; font-size: 20px; }
-        .action-label { font-size: 12px; color: #d1d5db; }
-
-        .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; margin-bottom: 14px; }
-        .section-title { font-size: 18px; font-weight: 700; }
-        .see-all { color: #fb7185; font-size: 13px; font-weight: 600; background: none; border: none; cursor: pointer; }
-        .transactions-list { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
-        .transaction-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.04); border-radius: 18px; padding: 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-        .tx-left { display: flex; align-items: center; gap: 14px; }
-        .tx-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-        .tx-icon.apple, .tx-icon.amazon { background: rgba(225,29,72,0.15); color: #fb7185; }
-        .tx-icon.salary { background: rgba(52,211,153,0.15); color: #34d399; }
-        .tx-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-        .tx-info p { font-size: 12px; color: var(--text-gray); }
-        .tx-amount { font-size: 15px; font-weight: 700; }
-        .tx-amount.negative { color: #fb7185; }
-        .tx-amount.positive { color: var(--accent-green); }
-
-        .fab-security { position: fixed; bottom: 90px; right: calc(50% - 195px); width: 54px; height: 54px; border-radius: 50%; background: #dc2626; color: white; border: none; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 50; }
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 430px; background: #0d0f14; border-top: 1px solid rgba(255,255,255,0.06); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 0 14px; z-index: 40; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-gray); font-size: 11px; background: none; border: none; cursor: pointer; }
-        .nav-item.active { color: #f43f5e; }
-
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
-        .modal-sheet { width: 100%; max-width: 430px; background: #161920; border-radius: 26px 26px 0 0; padding: 24px 20px 34px; border-top: 1px solid rgba(255,255,255,0.1); transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); max-height: 88vh; overflow-y: auto; }
-        .modal-overlay.active .modal-sheet { transform: translateY(0); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-        .modal-title { font-size: 19px; font-weight: 700; }
-        .close-modal { background: rgba(255,255,255,0.08); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
-        .modal-body { color: #d1d5db; font-size: 14px; line-height: 1.5; }
-        .input-field { width: 100%; background: #0d1015; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 14px; border-radius: 12px; margin: 8px 0 14px; font-size: 15px; }
-        label { font-size: 12px; color: var(--text-gray); display: block; margin-top: 8px; }
-        .btn-submit { width: 100%; background: #e11d48; color: white; border: none; padding: 15px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; }
-        .btn-secondary { width: 100%; background: #2a2f3a; color: white; border: none; padding: 13px; border-radius: 14px; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 8px; }
-        .btn-green { width: 100%; background: #059669; color: white; border: none; padding: 15px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NEXA BANK</title>
+<style>
+:root{--bg:#0a0b0e;--card:#181b22;--red:#e11d48;--green:#34d399;--gray:#8b949e}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:430px;background:var(--bg);min-height:100vh;position:relative;padding-bottom:90px}
+.hdr{background:linear-gradient(180deg,#c81e2b 0%,#7a1018 45%,var(--bg) 100%);padding:20px 20px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}
+.logo{width:38px;height:38px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#c81e2b;font-size:20px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.badge{background:#fbbf24;color:#000;font-size:9px;font-weight:800;padding:3px 6px;border-radius:4px}
+.icons{display:flex;gap:12px}
+.ibtn{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:18px;cursor:pointer;position:relative}
+.dot{position:absolute;top:10px;right:10px;width:8px;height:8px;background:#000;border-radius:50%;border:2px solid var(--red)}
+.bal{background:linear-gradient(145deg,#161920,#0d1015);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:24px;cursor:pointer}
+.bal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.blbl{color:var(--gray);font-size:12px;font-weight:600;letter-spacing:1px}
+.bprem{background:rgba(225,29,72,.15);border:1px solid rgba(225,29,72,.4);color:#fb7185;font-size:10px;font-weight:700;padding:5px 10px;border-radius:8px}
+.cnum{font-size:14px;letter-spacing:2px;color:#d1d5db;margin-bottom:18px}
+.bamt{font-size:38px;font-weight:800;margin-bottom:8px}
+.btrd{color:var(--green);font-size:13px;font-weight:600}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 20px;margin:10px 0 28px}
+.act{background:var(--card);border-radius:18px;padding:16px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;cursor:pointer;border:none}
+.aico{width:44px;height:44px;border-radius:14px;background:rgba(225,29,72,.15);display:flex;align-items:center;justify-content:center;font-size:20px}
+.albl{font-size:12px;color:#d1d5db}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:0 20px;margin-bottom:14px}
+.stitle{font-size:18px;font-weight:700}
+.sall{color:#fb7185;font-size:13px;font-weight:600;background:none;border:none;cursor:pointer}
+.tlist{padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.tcard{background:var(--card);border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.tleft{display:flex;align-items:center;gap:14px}
+.tico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(225,29,72,.15);color:#fb7185}
+.tico.salary{background:rgba(52,211,153,.15);color:var(--green)}
+.tinfo h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.tinfo p{font-size:12px;color:var(--gray)}
+.tamt{font-size:15px;font-weight:700}
+.tamt.neg{color:#fb7185}
+.tamt.pos{color:var(--green)}
+.fab{position:fixed;bottom:90px;right:calc(50% - 195px);width:54px;height:54px;border-radius:50%;background:#dc2626;color:#fff;border:none;font-size:22px;cursor:pointer;z-index:50}
+.nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#0d0f14;border-top:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 14px;z-index:40}
+.nitem{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--gray);font-size:11px;background:none;border:none;cursor:pointer}
+.nitem.active{color:#f43f5e}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:.25s}
+.ov.active{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:430px;background:#161920;border-radius:26px 26px 0 0;padding:24px 20px 34px;transform:translateY(100%);transition:.3s;max-height:88vh;overflow-y:auto}
+.ov.active .sheet{transform:translateY(0)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mtitle{font-size:19px;font-weight:700}
+.mclose{background:rgba(255,255,255,.08);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.mbody{color:#d1d5db;font-size:14px;line-height:1.5}
+.inp{width:100%;background:#0d1015;border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px;border-radius:12px;margin:8px 0 14px;font-size:15px}
+label{font-size:12px;color:var(--gray);display:block;margin-top:8px}
+.bsub{width:100%;background:var(--red);color:#fff;border:none;padding:15px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px}
+.bsec{width:100%;background:#2a2f3a;color:#fff;border:none;padding:13px;border-radius:14px;font-weight:600;font-size:14px;cursor:pointer;margin-top:8px}
+</style>
 </head>
 <body>
-
-<div class="app-container">
-    <div class="header-bg">
-        <div class="top-bar">
-            <div class="brand">
-                <div class="brand-logo" id="logo-display">⚡</div>
-                <span id="bank-name-display">NEXA</span>
-                <span class="admin-badge">ADMIN</span>
-            </div>
-            <div class="top-actions">
-                <button class="icon-btn" onclick="openModal('notifications')">🔔<span class="notification-dot"></span></button>
-                <button class="icon-btn" onclick="openModal('admin_panel')">👑</button>
-            </div>
-        </div>
-
-        <div class="balance-card" onclick="openModal('balance')">
-            <div class="balance-top">
-                <span class="balance-label">SOLDE DISPONIBLE</span>
-                <span class="badge-premier" id="badge-display">PREMIER</span>
-            </div>
-            <div class="card-number" id="card-number-display">•••• •••• •••• 4829</div>
-            <div class="balance-amount" id="balance-display">$24,847.32</div>
-            <div class="balance-trend" id="trend-display">+$1,284.50 ce mois</div>
-        </div>
-    </div>
-
-    <div class="quick-actions">
-        <div class="action-box" onclick="openModal('transfert')">
-            <div class="action-icon-wrapper">✈️</div>
-            <span class="action-label">Transfert</span>
-        </div>
-        <div class="action-box" onclick="openModal('paiement')">
-            <div class="action-icon-wrapper">🧾</div>
-            <span class="action-label">Paiement</span>
-        </div>
-        <div class="action-box" onclick="openModal('depot')">
-            <div class="action-icon-wrapper">📱</div>
-            <span class="action-label">Dépôt</span>
-        </div>
-        <div class="action-box" onclick="openModal('cartes')">
-            <div class="action-icon-wrapper">💳</div>
-            <span class="action-label">Cartes</span>
-        </div>
-    </div>
-
-    <div class="section-header">
-        <h2 class="section-title">Transactions récentes</h2>
-        <button class="see-all" onclick="openModal('all_transactions')">Voir tout</button>
-    </div>
-
-    <div class="transactions-list" id="transactions-container"></div>
-    <button class="fab-security" onclick="openModal('security')">🛡️</button>
-
-    <div class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab(this, 'Accueil')">🏠<span>Accueil</span></button>
-        <button class="nav-item" onclick="switchTab(this, 'Investir')">📈<span>Investir</span></button>
-        <button class="nav-item" onclick="switchTab(this, 'Transférer')">⇄<span>Transférer</span></button>
-        <button class="nav-item" onclick="switchTab(this, 'Admin')">⚙️<span>Admin</span></button>
-    </div>
+<div class="app">
+<div class="hdr">
+<div class="top">
+<div class="brand"><div class="logo" id="logoD">⚡</div><span id="nameD">NEXA</span><span class="badge">ADMIN</span></div>
+<div class="icons"><button class="ibtn" onclick="openM('notif')">🔔<span class="dot"></span></button><button class="ibtn" onclick="openM('admin')">👑</button></div>
 </div>
-
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
-    <div class="modal-sheet" id="modalContent"></div>
+<div class="bal" onclick="openM('bal')">
+<div class="bal-top"><span class="blbl">SOLDE DISPONIBLE</span><span class="bprem" id="badgeD">PREMIER</span></div>
+<div class="cnum" id="cnumD">•••• •••• •••• 4829</div>
+<div class="bamt" id="balD">$24,847.32</div>
+<div class="btrd" id="trdD">+$1,284.50 ce mois</div>
 </div>
-
+</div>
+<div class="acts">
+<button class="act" onclick="openM('transfert')"><div class="aico">✈️</div><span class="albl">Transfert</span></button>
+<button class="act" onclick="openM('paiement')"><div class="aico">🧾</div><span class="albl">Paiement</span></button>
+<button class="act" onclick="openM('depot')"><div class="aico">📱</div><span class="albl">Dépôt</span></button>
+<button class="act" onclick="openM('cartes')"><div class="aico">💳</div><span class="albl">Cartes</span></button>
+</div>
+<div class="shead"><h2 class="stitle">Transactions récentes</h2><button class="sall" onclick="openM('alltx')">Voir tout</button></div>
+<div class="tlist" id="txD"></div>
+<button class="fab" onclick="openM('sec')">🛡️</button>
+<div class="nav">
+<button class="nitem active" onclick="tab(this,'home')">🏠<span>Accueil</span></button>
+<button class="nitem" onclick="tab(this,'inv')">📈<span>Investir</span></button>
+<button class="nitem" onclick="tab(this,'tr')">⇄<span>Transférer</span></button>
+<button class="nitem" onclick="tab(this,'adm')">⚙️<span>Admin</span></button>
+</div>
+</div>
+<div class="ov" id="ov" onclick="closeBg(event)"><div class="sheet" id="sheet"></div></div>
 <script>
-    const DEFAULT_STATE = {
-        bankName: "NEXA",
-        bankAddress: "12 Avenue des Champs, 75008 Paris, France",
-        bankSwift: "NEXAFRPPXXX",
-        logoType: "emoji", // emoji ou image
-        logoValue: "⚡",
-        balance: 24847.32,
-        trend: "+$1,284.50 ce mois",
-        cardNumber: "•••• •••• •••• 4829",
-        badge: "PREMIER",
-        accountHolder: "ADMINISTRATEUR PRINCIPAL",
-        accountIban: "FR76 3000 6000 0112 3456 7890 189",
-        transfers: [],
-        transactions: [
-            { id: 1, name: "Apple Store", date: "Aujourd'hui, 14:32", amount: -1299.00, emoji: "🍎", type: "apple" },
-            { id: 2, name: "Salaire - TechCorp", date: "Hier, 09:00", amount: 5420.00, emoji: "💼", type: "salary" },
-            { id: 3, name: "Amazon.fr", date: "12 Mars, 18:45", amount: -89.99, emoji: "📦", type: "amazon" }
-        ]
-    };
-
-    let state = JSON.parse(localStorage.getItem('nexa_admin_state_v2')) || DEFAULT_STATE;
-    const modalOverlay = document.getElementById('modalOverlay');
-    const modalContent = document.getElementById('modalContent');
-
-    function saveState() { localStorage.setItem('nexa_admin_state_v2', JSON.stringify(state)); renderAll(); }
-
-    function renderAll() {
-        document.getElementById('bank-name-display').textContent = state.bankName;
-        document.getElementById('balance-display').textContent = '$' + Number(state.balance).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-        document.getElementById('trend-display').textContent = state.trend;
-        document.getElementById('card-number-display').textContent = state.cardNumber;
-        document.getElementById('badge-display').textContent = state.badge;
-
-        const logoEl = document.getElementById('logo-display');
-        if (state.logoType === 'image' && state.logoValue) {
-            logoEl.innerHTML = `<img src="${state.logoValue}" alt="logo">`;
-        } else {
-            logoEl.textContent = state.logoValue || "⚡";
-        }
-
-        document.getElementById('transactions-container').innerHTML = state.transactions.map(tx => {
-            const sign = tx.amount >= 0 ? '+' : '-';
-            const abs = Math.abs(tx.amount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            const cls = tx.amount >= 0 ? 'positive' : 'negative';
-            return `<div class="transaction-card" onclick="openModal('tx_${tx.id}')">
-                <div class="tx-left">
-                    <div class="tx-icon ${tx.type}">${tx.emoji}</div>
-                    <div class="tx-info"><h4>${tx.name}</h4><p>${tx.date}</p></div>
-                </div>
-                <div class="tx-amount ${cls}">${sign}$${abs}</div>
-            </div>`;
-        }).join('');
-    }
-
-    function openModal(type) {
-        if (type === 'admin_panel') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">👑 Console Administrateur</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body">
-                <label>Nom principal de la banque</label><input class="input-field" id="edit-bank" value="${state.bankName}">
-                <label>Adresse de la banque (pour documents)</label><input class="input-field" id="edit-address" value="${state.bankAddress}">
-                <label>Code SWIFT / BIC</label><input class="input-field" id="edit-swift" value="${state.bankSwift}">
-                <label>Titulaire du compte</label><input class="input-field" id="edit-holder" value="${state.accountHolder}">
-                <label>IBAN du compte</label><input class="input-field" id="edit-iban" value="${state.accountIban}">
-                <label>Solde disponible ($)</label><input class="input-field" id="edit-balance" type="number" value="${state.balance}">
-                <label>Tendance</label><input class="input-field" id="edit-trend" value="${state.trend}">
-                <label>Numéro de carte</label><input class="input-field" id="edit-card" value="${state.cardNumber}">
-                <label>Badge</label><input class="input-field" id="edit-badge" value="${state.badge}">
-                
-                <hr style="border-color:#2a2f3a;margin:14px 0">
-                <label>Logo actuel (Emoji / Symbole)</label>
-                <input class="input-field" id="edit-logo-emoji" value="${state.logoType==='emoji' ? state.logoValue : ''}" placeholder="Ex: ⚡, 🏦, 💎">
-                <label>Ou URL / Image du logo (choisir une image)</label>
-                <input type="file" accept="image/*" class="input-field" onchange="uploadLogo(event)">
-                <input class="input-field" id="edit-logo-url" value="${state.logoType==='image' ? state.logoValue : ''}" placeholder="https://... (URL image)">
-
-                <button class="btn-submit" onclick="saveAdminSettings()">💾 Enregistrer les modifications</button>
-                <button class="btn-secondary" onclick="openModal('add_tx')">➕ Ajouter une transaction</button>
-                <button class="btn-secondary" onclick="resetAdmin()">🔄 Réinitialiser</button>
-            </div>`;
-        } else if (type === 'transfert') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">✈️ Initier un virement</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body">
-                <label>Nom du bénéficiaire</label><input class="input-field" id="v-ben" placeholder="Ex: Jean Dupont">
-                <label>IBAN / Compte bénéficiaire</label><input class="input-field" id="v-iban" placeholder="FR76 ...">
-                <label>BIC / SWIFT (optionnel)</label><input class="input-field" id="v-bic" placeholder="BNPAFRPPXXX">
-                <label>Banque du bénéficiaire</label><input class="input-field" id="v-bank" placeholder="Ex: BNP Paribas">
-                <label>Montant ($)</label><input class="input-field" id="v-amount" type="number" placeholder="1000.00">
-                <label>Motif / Référence</label><input class="input-field" id="v-motif" placeholder="Ex: Paiement facture">
-                <button class="btn-submit" onclick="initiateTransfer()">Valider et générer le document</button>
-            </div>`;
-        } else if (type === 'add_tx') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">➕ Nouvelle transaction</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body">
-                <input class="input-field" id="new-tx-name" placeholder="Nom (ex: Netflix)">
-                <input class="input-field" id="new-tx-date" placeholder="Date" value="Aujourd'hui, 16:00">
-                <input class="input-field" id="new-tx-amount" type="number" placeholder="-19.99">
-                <select class="input-field" id="new-tx-type">
-                    <option value="amazon">Dépense</option>
-                    <option value="salary">Revenu</option>
-                    <option value="apple">Tech</option>
-                </select>
-                <button class="btn-submit" onclick="addTransaction()">Ajouter</button>
-                <button class="btn-secondary" onclick="openModal('admin_panel')">← Retour</button>
-            </div>`;
-        } else if (type.startsWith('tx_')) {
-            const id = parseInt(type.replace('tx_', ''));
-            const tx = state.transactions.find(t => t.id === id);
-            if (!tx) return;
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">${tx.name}</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body">
-                <p><strong>Montant :</strong> ${tx.amount >= 0 ? '+' : '-'}$${Math.abs(tx.amount).toFixed(2)}</p>
-                <p><strong>Date :</strong> ${tx.date}</p>
-                <button class="btn-submit" onclick="deleteTransaction(${tx.id})">🗑️ Supprimer (Admin)</button>
-                <button class="btn-secondary" onclick="closeModal()">Fermer</button>
-            </div>`;
-        } else if (type === 'balance') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">Détails du compte</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body">
-                <p><strong>Banque :</strong> ${state.bankName}</p>
-                <p><strong>Titulaire :</strong> ${state.accountHolder}</p>
-                <p><strong>IBAN :</strong> ${state.accountIban}</p>
-                <p><strong>SWIFT :</strong> ${state.bankSwift}</p>
-                <p><strong>Numéro carte :</strong> ${state.cardNumber}</p>
-                <p><strong>Solde :</strong> $${Number(state.balance).toLocaleString('en-US', {minimumFractionDigits:2})}</p>
-                <button class="btn-submit" onclick="openModal('admin_panel')">👑 Modifier (Admin)</button>
-            </div>`;
-        } else if (type === 'all_transactions') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">Historique complet</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body">
-                ${state.transactions.map(t => `<p style="margin-bottom:8px">• <strong>${t.name}</strong> : ${t.amount>=0?'+':''}$${t.amount.toFixed(2)}</p>`).join('')}
-                <button class="btn-secondary" onclick="closeModal()">Fermer</button>
-            </div>`;
-        } else if (type === 'notifications') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">Notifications</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body"><p>Aucune nouvelle alerte critique.</p><button class="btn-secondary" onclick="closeModal()">Fermer</button></div>`;
-        } else if (type === 'security') {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">Sécurité</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body"><p>🛡️ Session Administrateur Principale sécurisée.</p><button class="btn-secondary" onclick="closeModal()">Fermer</button></div>`;
-        } else {
-            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">${type.toUpperCase()}</span><button class="close-modal" onclick="closeModal()">✕</button></div>
-            <div class="modal-body"><p>Fonction ${type} disponible en mode Admin.</p><button class="btn-secondary" onclick="closeModal()">Fermer</button></div>`;
-        }
-        modalOverlay.classList.add('active');
-    }
-
-    // Gestion du logo (Image upload converti en Base64 pour rester dans localStorage)
-    function uploadLogo(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            document.getElementById('edit-logo-url').value = e.target.result;
-            document.getElementById('edit-logo-emoji').value = '';
-        };
-        reader.readAsDataURL(file);
-    }
-
-    function saveAdminSettings() {
-        state.bankName = document.getElementById('edit-bank').value || 'NEXA';
-        state.bankAddress = document.getElementById('edit-address').value;
-        state.bankSwift = document.getElementById('edit-swift').value;
-        state.accountHolder = document.getElementById('edit-holder').value;
-        state.accountIban = document.getElementById('edit-iban').value;
-        state.balance = parseFloat(document.getElementById('edit-balance').value) || 0;
-        state.trend = document.getElementById('edit-trend').value;
-        state.cardNumber = document.getElementById('edit-card').value;
-        state.badge = document.getElementById('edit-badge').value;
-
-        const emojiVal = document.getElementById('edit-logo-emoji').value.trim();
-        const urlVal = document.getElementById('edit-logo-url').value.trim();
-
-        if (urlVal) {
-            state.logoType = 'image';
-            state.logoValue = urlVal;
-        } else {
-            state.logoType = 'emoji';
-            state.logoValue = emojiVal || '⚡';
-        }
-        saveState(); closeModal();
-    }
-
-    function addTransaction() {
-        const name = document.getElementById('new-tx-name').value || 'Transaction';
-        const date = document.getElementById('new-tx-date').value;
-        const amount = parseFloat(document.getElementById('new-tx-amount').value) || 0;
-        const type = document.getElementById('new-tx-type').value;
-        const emoji = type === 'salary' ? '💼' : (type === 'apple' ? '🍎' : '📦');
-        state.transactions.unshift({ id: Date.now(), name, date, amount, emoji, type });
-        state.balance += amount;
-        saveState(); closeModal();
-    }
-
-    function deleteTransaction(id) {
-        const tx = state.transactions.find(t => t.id === id);
-        if (tx) { state.balance -= tx.amount; state.transactions = state.transactions.filter(t => t.id !== id); saveState(); }
-        closeModal();
-    }
-
-    function initiateTransfer() {
-        const ben = document.getElementById('v-ben').value.trim();
-        const iban = document.getElementById('v-iban').value.trim();
-        const bic = document.getElementById('v-bic').value.trim();
-        const bank = document.getElementById('v-bank').value.trim();
-        const amount = parseFloat(document.getElementById('v-amount').value) || 0;
-        const motif = document.getElementById('v-motif').value.trim();
-
-        if (!ben || !iban || amount <= 0) {
-            alert("Veuillez remplir le bénéficiaire, l'IBAN et un montant valide.");
-            return;
-        }
-
-        const fees = 0;
-        const total = amount + fees;
-        const ref = "VIR-" + Date.now().toString().slice(-8);
-        const dateStr = new Date().toLocaleString('fr-FR');
-
-        const transfer = {
-            id: Date.now(),
-            ref, date: dateStr, beneficiary: ben, iban, bic, bank, amount, fees, total, motif,
-            bankName: state.bankName, bankAddress: state.bankAddress, bankSwift: state.bankSwift,
-            accountHolder: state.accountHolder, accountIban: state.accountIban,
-            logoType: state.logoType, logoValue: state.logoValue
-        };
-
-        state.balance -= total;
-        state.transfers.unshift(transfer);
-        state.transactions.unshift({
-            id: Date.now(),
-            name: "Virement - " + ben,
-            date: "Aujourd'hui",
-            amount: -total,
-            emoji: "✈️",
-            type: "apple"
-        });
-
-        saveState();
-        closeModal();
-        // Générer automatiquement le document
-        generateTransferDocument(transfer);
-    }
-
-    function generateTransferDocument(t) {
-        const logoHtml = t.logoType === 'image' && t.logoValue
-            ? `<img src="${t.logoValue}" style="height:48px;max-width:120px;object-fit:contain">`
-            : `<div style="font-size:34px;line-height:1">${t.logoValue || '⚡'}</div>`;
-
-        const docHtml = `<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ordre de Virement ${t.ref}</title>
-<style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 20px; color: #111827; }
-    .sheet { max-width: 700px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 36px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); border-top: 8px solid #c81e2b; position: relative; overflow: hidden; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e5e7eb; padding-bottom: 18px; margin-bottom: 22px; }
-    .bank-brand { display: flex; align-items: center; gap: 14px; }
-    .bank-name { font-size: 24px; font-weight: 800; color: #111827; letter-spacing: 0.5px; }
-    .bank-sub { font-size: 11px; color: #6b7280; }
-    .doc-badge { background: #111827; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-    .doc-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: #c81e2b; }
-    .ref-line { font-size: 12px; color: #6b7280; margin-bottom: 22px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
-    .box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; }
-    .box h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; margin: 0 0 8px; }
-    .box p { margin: 3px 0; font-size: 13px; font-weight: 600; }
-    .amount-box { background: #111827; color: #fff; border-radius: 12px; padding: 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; }
-    .amount-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; }
-    .amount-box .value { font-size: 30px; font-weight: 800; color: #34d399; }
-    .amount-box .words { font-size:
+const DEF={bankName:"NEXA",bankAddress:"12 Avenue des Champs, 75008 Paris",bankSwift:"NEXAFRPPXXX",logoType:"emoji",logoValue:"⚡",balance:24847.32,trend:"+$1,284.50 ce mois",cardNumber:"•••• •••• •••• 4829",badge:"PREMIER",holder:"ADMINISTRATEUR PRINCIPAL",iban:"FR76 3000 6000 0112 3456 7890 189",transfers:[],transactions:[{id:1,name:"Apple Store",date:"Aujourd'hui, 14:32",amount:-1299,emoji:"🍎",type:"apple"},{id:2,name:"Salaire - TechCorp",date:"Hier, 09:00",amount:5420,emoji:"💼",type:"salary"},{id:3,name:"Amazon.fr",date:"12 Mars, 18:45",amount:-89.99,emoji:"📦",type:"apple"}]};
+let st=JSON.parse(localStorage.getItem('nexa_v3'))||DEF;
+const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
+function save(){localStorage.setItem('nexa_v3',JSON.stringify(st));render();}
+function render(){
+document.getElementById('nameD').textContent=st.bankName;
+document.getElementById('balD').textContent='$'+Number(st.balance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById('trdD').textContent=st.trend;
+document.getElementById('cnumD').textContent=st.cardNumber;
+document.getElementById('badgeD').textContent=st.badge;
+const lg=document.getElementById('logoD');
+lg.innerHTML=(st.logoType==='image'&&st.logoValue)?`<img src="${st.logoValue}">`:(st.logoValue||'⚡');
+document.getElementById('txD').innerHTML=st.transactions.map(t=>{
+const s=t.amount>=0?'+':'-',a=Math.abs(t.amount).toLocaleString('en-US',{minimumFractionDigits:2}),c=t.amount>=0?'pos':'neg';
+return `<div class="tcard" onclick="openM('tx_${t.id}')"><div class="tleft"><div class="tico ${t.type}">${t.emoji}</div><div class="tinfo"><h4>${t.name}</h4><p>${t.date}</p></div></div><div class="tamt ${c}">${s}$${a}</div></div>`;}).join('');
+}
+function openM(t){
+if(t==='admin'){
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">👑 Console Admin</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody">
+<label>Nom principal</label><input class="inp" id="e_name" value="${st.bankName}">
+<label>Adresse banque</label><input class="inp" id="e_addr" value="${st.bankAddress}">
+<label>SWIFT / BIC</label><input class="inp" id="e_swift" value="${st.bankSwift}">
+<label>Titulaire</label><input class="inp" id="e_holder" value="${st.holder}">
+<label>IBAN</label><input class="inp" id="e_iban" value="${st.iban}">
+<label>Solde ($)</label><input class="inp" id="e_bal" type="number" value="${st.balance}">
+<label>Tendance</label><input class="inp" id="e_trd" value="${st.trend}">
+<label>Numéro carte</label><input class="inp" id="e_card" value="${st.cardNumber}">
+<label>Badge</label><input class="inp" id="e_badge" value="${st.badge}">
+<label>Logo Emoji</label><input class="inp" id="e_emoji" value="${st.logoType==='emoji'?st.logoValue:''}" placeholder="⚡ 🏦 💎">
+<label>Importer image logo</label><input type="file" accept="image/*" class="inp" onchange="upLogo(event)">
+<input class="inp" id="e_url" value="${st.logoType==='image'?st.logoValue:''}" placeholder="URL image">
+<button class="bsub" onclick="saveAdmin()">💾 Enregistrer</button>
+<button class="bsec" onclick="openM('addtx')">➕ Ajouter transaction</button>
+<button class="bsec" onclick="openM('trlist')">📄 Historique virements</button>
+</div>`;
+}else if(t==='transfert'){
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">✈️ Virement bancaire</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody">
+<label>Bénéficiaire</label><input class="inp" id="v_ben" placeholder="Nom complet">
+<label>IBAN bénéficiaire</label><input class="inp" id="v_iban" placeholder="FR76...">
+<label>BIC / SWIFT</label><input class="inp" id="v_bic" placeholder="BNPAFRPPXXX">
+<label>Banque bénéficiaire</label><input class="inp" id="v_bank" placeholder="Nom banque">
+<label>Montant ($)</label><input class="inp" id="v_amt" type="number" placeholder="1000">
+<label>Motif</label><input class="inp" id="v_motif" placeholder="Motif du virement">
+<button class="bsub" onclick="doTransfer()">Valider et générer document</button>
+</div>`;
+}else if(t==='trlist'){
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">📄 Virements</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody">${st.transfers.length===0?'<p>Aucun virement.</p>':st.transfers.map((x,i)=>`<p style="margin-bottom:8px">• <b>${x.ref}</b> ${x.ben} : $${x.amt.toFixed(2)} <button class="sall" onclick="genDoc(st.transfers[${i}])">📄 Doc</button></p>`).join('')}<button class="bsec" onclick="openM('admin')">← Retour</button></div>`;
+}else if(t==='addtx'){
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">➕ Transaction</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody"><input class="inp" id="nt_name" placeholder="Nom"><input class="inp" id="nt_date" value="Aujourd'hui"><input class="inp" id="nt_amt" type="number" placeholder="-19.99"><select class="inp" id="nt_type"><option value="apple">Dépense</option><option value="salary">Revenu</option></select><button class="bsub" onclick="addTx()">Ajouter</button></div>`;
+}else if(t==='bal'){
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">Compte</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody"><p><b>Banque :</b> ${st.bankName}</p><p><b>Titulaire :</b> ${st.holder}</p><p><b>IBAN :</b> ${st.iban}</p><p><b>SWIFT :</b> ${st.bankSwift}</p><p><b>Solde :</b> $${st.balance.toLocaleString('en-US',{minimumFractionDigits:2})}</p><button class="bsub" onclick="openM('admin')">👑 Modifier</button></div>`;
+}else if(t==='alltx'){
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">Historique</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody">${st.transactions.map(x=>`<p>• ${x.name} : ${x.amount>=0?'+':''}$${x.amount.toFixed(2)}</p>`).join('')}<button class="bsec" onclick="closeM()">Fermer</button></div>`;
+}else if(t.startsWith('tx_')){
+const id=parseInt(t.slice(3)),x=st.transactions.find(z=>z.id===id);if(!x)return;
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">${x.name}</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody"><p><b>Montant :</b> ${x.amount>=0?'+':'-'}$${Math.abs(x.amount).toFixed(2)}</p><p><b>Date :</b> ${x.date}</p><button class="bsub" onclick="delTx(${id})">🗑️ Supprimer</button></div>`;
+}else{
+sheet.innerHTML=`<div class="mhead"><span class="mtitle">${t.toUpperCase()}</span><button class="mclose" onclick="closeM()">✕</button></div><div class="mbody"><p>Action ${t} exécutée en mode Admin.</p><button class="bsub" onclick="closeM()">Valider</button></div>`;
+}
+ov.classList.add('active');
+}
+function upLogo(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=x=>{document.getElementById('e_url').value=x.target.result;document.getElementById('e_emoji').value='';};r.readAsDataURL(f);}
+function saveAdmin(){
+st.bankName=document.getElementById('e_name').value||'NEXA';
+st.bankAddress=document.getElementById('e_addr').value;
+st.bankSwift=document.getElementById('e_swift').value;
+st.holder=document.getElementById('e_holder').value;
+st.iban=document.getElementById('e_iban').value;
+st.balance=parseFloat(document.getElementById('e_bal').value)||0;
+st.trend=document.getElementById('e_trd').value;
+st.cardNumber=document.getElementById('e_card').value;
+st.badge=document.getElementById('e_badge').value;
+const em=document.getElementById('e_emoji').value.trim(),u=document.getElementById('e_url').value.trim();
+if(u){st.logoType='image';st.logoValue=u;}else{st.logoType='emoji';st.logoValue=em||'⚡';}
+save();closeM();
+}
+function addTx(){const n=document.getElementById('nt_name').value||'Tx',d=document.getElementById('nt_date').value,a=parseFloat(document.getElementById('nt_amt').value)||0,ty=document.getElementById('nt_type').value;st.transactions.unshift({id:Date.now(),name:n,date:d,amount:a,emoji:ty==='salary'?'💼':'📦',type:ty});st.balance+=a;save();closeM();}
+function delTx(id){const x=st.transactions.find(z=>z.id===id);if(x){st.balance-=x.amount;st.transactions=st.transactions.filter(z=>z.id!==id);save();}closeM();}
+function doTransfer(){
+const ben=document.getElementById('v_ben').value.trim(),iban=document.getElementById('v_iban').value.trim(),bic=document.getElementById('v_bic').value.trim(),bank=document.getElementById('v_bank').value.trim(),amt=parseFloat(document.getElementById('v_amt').value)||0,motif=document.getElementById('v_motif').value.trim();
+if(!ben||!iban||amt<=0){alert("Remplissez bénéficiaire, IBAN et montant.");return;}
+const ref="VIR-"+Date.now().toString().slice(-8),date=new Date().toLocaleString('fr-FR');
+const t={ref,date,ben,iban,bic,bank,amt,fees:0,total:amt,motif,bankName:st.bankName,bankAddress:st.bankAddress,bankSwift:st.bankSwift,holder:st.holder,ibanSrc:st.iban,logoType:st.logoType,logoValue:st.logoValue};
+st.balance-=amt;st.transfers.unshift(t);st.transactions.unshift({id:Date.now(),name:"Virement - "+ben,date:"Aujourd'hui",amount:-amt,emoji:"✈️",type:"apple"});
+save();closeM();genDoc(t);
+}
+function genDoc(t){
+const lg=(t.logoType==='image'&&t.logoValue)?`<img src="${t.logoValue}" style="height:48px;max-width:120px">`:`<div style="font-size:34px">${t.logoValue||'⚡'}</div>`;
+const doc=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ordre de Virement ${t.ref}</title><style>body{font-family:-apple-system,sans-serif;background:#f3f4f6;padding:20px;color:#111}.s{max-width:680px;margin:auto;background:#fff;border-radius:14px;padding:30px;border-top:8px solid #c81e2b}.h{display:flex;justify-content:space-between;border-bottom:2px solid #e5e7eb;padding-bottom:16px;margin-bottom:20px}.b{display:flex;gap:12px;align-items:center}.n{font-size:22px;font-weight:800}.t{font-size:20px;font-weight:800;color:#c81e2b;margin-bottom:6px}.r{font-size:12px;color:#6b7280;margin-bottom:20px}.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}.bx{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px}.bx h4{font-size:10px;color:#6b7280;margin:0 0 6px}.bx p{margin:2px 0;font-size:13px;font-weight:600}.am{background:#111827;color:#fff;border-radius:12px;padding:18px;display:flex;justify-content:space-between;margin-bottom:18px}.am .v{font-size:28px;font-weight:800;color:#34d399}.sg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;padding-top:16px;border-top:1px solid #e5e7eb}.sl{border-bottom:1px solid #111;height:46px;margin-bottom:6px}.f{margin-top:20px;font-size:10px;color:#9ca3af;text-align:center;border-top:1px solid #e5e7eb;padding-top:10px}@media print{body{background:#fff;padding:0}.s{box-shadow:none}}</style></head><body><div class="s"><div class="h"><div class="b">${lg}<div><div class="n">${t.bankName}</div><div style="font-size:11px;color:#6b7280">${t.bankAddress}<br>SWIFT : ${t.bankSwift}</div></div></div><div style="background:#111;color:#fff;padding:6px 10px;border-radius:6px;font-size:10px;font-weight:800">ORDRE DE VIREMENT</div></div><div class="t">ORDRE DE VIREMENT BANCAIRE</div><div class="r">Réf : <b>${t.ref}</b> | Date : <b>${t.date}</b></div><div class="g"><div class="bx"><h4>ÉMETTEUR</h4><p>${t.holder}</p><p>${t.bankName}</p><p>IBAN : ${t.ibanSrc}</p><p>SWIFT : ${t.bankSwift}</p></div><div class="bx"><h4>BÉNÉFICIAIRE</h4><p>${t.ben}</p><p>${t.bank||'-'}</p><p>IBAN : ${t.iban}</p><p>BIC : ${t.bic||'-'}</p></div></div><div class="am"><div><div style="font-size:10px;color:#9ca3af">MONTANT</div><div class="v">$${t.amt.toLocaleString('en-US',{minimumFractionDigits:2})}</div></div><div style="text-align:right"><div style="font-size:10px;color:#9ca3af">FRAIS</div><div style="font-size:15px;font-weight:700">$0.00</div></div></div><p style="font-size:12px"><b>Motif :</b> ${t.motif||'-'}</p><div class="sg"><div><div class="sl"></div><div style="font-size:11px;color:#6b7280;text-align:center">Signature émetteur</div></div><div><div class="sl"></div><div style="font-size:11px;color:#6b7280;text-align:center">Cachet banque</div></div></div><div class="f">Document officiel généré par ${t.bankName} -- Réf ${t.ref}</div></div></body></html>`;
+const w=window.open('','_blank');if(w){w.document.write(doc);w.document.close();setTimeout(()=>w.print(),500);}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download=`Virement_${t.ref}.html`;a.click();}
+}
+function closeM(){ov.classList.remove('active');}
+function closeBg(e){if(e.target===ov)closeM();}
+function tab(b,x){document.querySelectorAll('.nitem').forEach(z=>z.classList.remove('active'));b.classList.add('active');if(x==='adm')openM('admin');if(x==='tr')openM('transfert');}
+render();
+</script>
+</body>
+</html>
