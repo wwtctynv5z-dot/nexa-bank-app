@@ -3,38 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NEXA BANK -- Console Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>NEXA BANK</title>
     <style>
         :root {
             --bg-main: #0a0b0e;
             --bg-card: #181b22;
             --bg-card-hover: #21252f;
             --accent-red: #e11d48;
-            --accent-red-glow: rgba(225, 29, 72, 0.4);
             --accent-green: #34d399;
             --text-white: #ffffff;
             --text-gray: #8b949e;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: #000; color: var(--text-white); display: flex; justify-content: center; min-height: 100vh; }
-        .app-container { width: 100%; max-width: 430px; background: var(--bg-main); min-height: 100vh; position: relative; padding-bottom: 90px; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+        .app-container { width: 100%; max-width: 430px; background: var(--bg-main); min-height: 100vh; position: relative; padding-bottom: 90px; }
+        svg { width: 20px; height: 20px; fill: currentColor; }
 
-        /* Header */
         .header-bg { background: linear-gradient(180deg, #c81e2b 0%, #7a1018 45%, var(--bg-main) 100%); padding: 20px 20px 30px; }
         .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
-        .brand-logo { width: 36px; height: 36px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #c81e2b; font-size: 18px; }
-        .admin-badge { background: #fbbf24; color: #000; font-size: 9px; font-weight: 800; padding: 3px 6px; border-radius: 4px; margin-left: 6px; text-transform: uppercase; }
+        .brand-logo { width: 36px; height: 36px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #c81e2b; }
+        .admin-badge { background: #fbbf24; color: #000; font-size: 9px; font-weight: 800; padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
         .top-actions { display: flex; gap: 12px; }
-        .icon-btn { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); border: none; color: white; font-size: 18px; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
-        .icon-btn:active { transform: scale(0.92); }
+        .icon-btn { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.15); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
         .notification-dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; background: #000; border-radius: 50%; border: 2px solid #e11d48; }
 
-        /* Solde */
         .balance-card { background: linear-gradient(145deg, #161920, #0d1015); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 24px; cursor: pointer; }
-        .balance-card:active { transform: scale(0.98); }
         .balance-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         .balance-label { color: var(--text-gray); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
         .badge-premier { background: rgba(225,29,72,0.15); border: 1px solid rgba(225,29,72,0.4); color: #fb7185; font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 8px; }
@@ -42,21 +38,18 @@
         .balance-amount { font-size: 38px; font-weight: 800; margin-bottom: 8px; }
         .balance-trend { color: var(--accent-green); font-size: 13px; font-weight: 600; }
 
-        /* Actions rapides */
         .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 20px; margin: 10px 0 28px; }
         .action-box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.04); border-radius: 18px; padding: 16px 6px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: white; cursor: pointer; }
-        .action-box:active { transform: scale(0.94); background: var(--bg-card-hover); }
-        .action-icon-wrapper { width: 44px; height: 44px; border-radius: 14px; background: rgba(225,29,72,0.15); display: flex; align-items: center; justify-content: center; color: #f43f5e; font-size: 18px; }
+        .action-icon-wrapper { width: 44px; height: 44px; border-radius: 14px; background: rgba(225,29,72,0.15); display: flex; align-items: center; justify-content: center; color: #f43f5e; }
         .action-label { font-size: 12px; color: #d1d5db; }
 
-        /* Transactions */
         .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; margin-bottom: 14px; }
         .section-title { font-size: 18px; font-weight: 700; }
         .see-all { color: #fb7185; font-size: 13px; font-weight: 600; background: none; border: none; cursor: pointer; }
         .transactions-list { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
         .transaction-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.04); border-radius: 18px; padding: 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
         .tx-left { display: flex; align-items: center; gap: 14px; }
-        .tx-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .tx-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
         .tx-icon.apple, .tx-icon.amazon { background: rgba(225,29,72,0.15); color: #fb7185; }
         .tx-icon.salary { background: rgba(52,211,153,0.15); color: #34d399; }
         .tx-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
@@ -65,16 +58,11 @@
         .tx-amount.negative { color: #fb7185; }
         .tx-amount.positive { color: var(--accent-green); }
 
-        /* FAB Sécurité */
-        .fab-security { position: fixed; bottom: 90px; right: calc(50% - 195px); width: 54px; height: 54px; border-radius: 50%; background: #dc2626; color: white; border: none; font-size: 22px; box-shadow: 0 0 25px var(--accent-red-glow); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 50; }
-
-        /* Bottom Nav */
+        .fab-security { position: fixed; bottom: 90px; right: calc(50% - 195px); width: 54px; height: 54px; border-radius: 50%; background: #dc2626; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 50; }
         .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 430px; background: #0d0f14; border-top: 1px solid rgba(255,255,255,0.06); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 0 14px; z-index: 40; }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-gray); font-size: 11px; background: none; border: none; cursor: pointer; }
-        .nav-item i { font-size: 18px; }
         .nav-item.active { color: #f43f5e; }
 
-        /* Modale */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-sheet { width: 100%; max-width: 430px; background: #161920; border-radius: 26px 26px 0 0; padding: 24px 20px 34px; border-top: 1px solid rgba(255,255,255,0.1); transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); max-height: 85vh; overflow-y: auto; }
@@ -94,18 +82,15 @@
     <div class="header-bg">
         <div class="top-bar">
             <div class="brand">
-                <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+                <div class="brand-logo">⚡</div>
                 <span id="bank-name-display">NEXA</span>
                 <span class="admin-badge">ADMIN</span>
             </div>
             <div class="top-actions">
                 <button class="icon-btn" onclick="openModal('notifications')">
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="notification-dot"></span>
+                    🔔<span class="notification-dot"></span>
                 </button>
-                <button class="icon-btn" onclick="openModal('admin_panel')">
-                    <i class="fa-solid fa-user-shield"></i>
-                </button>
+                <button class="icon-btn" onclick="openModal('admin_panel')">👑</button>
             </div>
         </div>
 
@@ -122,19 +107,19 @@
 
     <div class="quick-actions">
         <div class="action-box" onclick="openModal('transfert')">
-            <div class="action-icon-wrapper"><i class="fa-solid fa-paper-plane"></i></div>
+            <div class="action-icon-wrapper">✈️</div>
             <span class="action-label">Transfert</span>
         </div>
         <div class="action-box" onclick="openModal('paiement')">
-            <div class="action-icon-wrapper"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            <div class="action-icon-wrapper">🧾</div>
             <span class="action-label">Paiement</span>
         </div>
         <div class="action-box" onclick="openModal('depot')">
-            <div class="action-icon-wrapper"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <div class="action-icon-wrapper">📱</div>
             <span class="action-label">Dépôt</span>
         </div>
         <div class="action-box" onclick="openModal('cartes')">
-            <div class="action-icon-wrapper"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="action-icon-wrapper">💳</div>
             <span class="action-label">Cartes</span>
         </div>
     </div>
@@ -146,23 +131,13 @@
 
     <div class="transactions-list" id="transactions-container"></div>
 
-    <button class="fab-security" onclick="openModal('security')">
-        <i class="fa-solid fa-shield-halved"></i>
-    </button>
+    <button class="fab-security" onclick="openModal('security')">🛡️</button>
 
     <div class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab(this, 'Accueil')">
-            <i class="fa-solid fa-house"></i><span>Accueil</span>
-        </button>
-        <button class="nav-item" onclick="switchTab(this, 'Investir')">
-            <i class="fa-solid fa-chart-line"></i><span>Investir</span>
-        </button>
-        <button class="nav-item" onclick="switchTab(this, 'Transférer')">
-            <i class="fa-solid fa-right-left"></i><span>Transférer</span>
-        </button>
-        <button class="nav-item" onclick="switchTab(this, 'Admin')">
-            <i class="fa-solid fa-user-gear"></i><span>Admin</span>
-        </button>
+        <button class="nav-item active" onclick="switchTab(this, 'Accueil')">🏠<span>Accueil</span></button>
+        <button class="nav-item" onclick="switchTab(this, 'Investir')">📈<span>Investir</span></button>
+        <button class="nav-item" onclick="switchTab(this, 'Transférer')">⇄<span>Transférer</span></button>
+        <button class="nav-item" onclick="switchTab(this, 'Admin')">⚙️<span>Admin</span></button>
     </div>
 </div>
 
@@ -171,7 +146,6 @@
 </div>
 
 <script>
-    // --- ÉTAT GLOBAL SAUVEGARDÉ ---
     const DEFAULT_STATE = {
         bankName: "NEXA",
         balance: 24847.32,
@@ -179,9 +153,9 @@
         cardNumber: "•••• •••• •••• 4829",
         badge: "PREMIER",
         transactions: [
-            { id: 1, name: "Apple Store", date: "Aujourd'hui, 14:32", amount: -1299.00, icon: "fa-brands fa-apple", type: "apple" },
-            { id: 2, name: "Salaire - TechCorp", date: "Hier, 09:00", amount: 5420.00, icon: "fa-solid fa-briefcase", type: "salary" },
-            { id: 3, name: "Amazon.fr", date: "12 Mars, 18:45", amount: -89.99, icon: "fa-brands fa-amazon", type: "amazon" }
+            { id: 1, name: "Apple Store", date: "Aujourd'hui, 14:32", amount: -1299.00, emoji: "🍎", type: "apple" },
+            { id: 2, name: "Salaire - TechCorp", date: "Hier, 09:00", amount: 5420.00, emoji: "💼", type: "salary" },
+            { id: 3, name: "Amazon.fr", date: "12 Mars, 18:45", amount: -89.99, emoji: "📦", type: "amazon" }
         ]
     };
 
@@ -189,10 +163,7 @@
     const modalOverlay = document.getElementById('modalOverlay');
     const modalContent = document.getElementById('modalContent');
 
-    function saveState() {
-        localStorage.setItem('nexa_admin_state', JSON.stringify(state));
-        renderAll();
-    }
+    function saveState() { localStorage.setItem('nexa_admin_state', JSON.stringify(state)); renderAll(); }
 
     function renderAll() {
         document.getElementById('bank-name-display').textContent = state.bankName;
@@ -201,19 +172,14 @@
         document.getElementById('card-number-display').textContent = state.cardNumber;
         document.getElementById('badge-display').textContent = state.badge;
 
-        const container = document.getElementById('transactions-container');
-        container.innerHTML = state.transactions.map(tx => {
+        document.getElementById('transactions-container').innerHTML = state.transactions.map(tx => {
             const sign = tx.amount >= 0 ? '+' : '-';
             const abs = Math.abs(tx.amount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             const cls = tx.amount >= 0 ? 'positive' : 'negative';
-            return `
-            <div class="transaction-card" onclick="openModal('tx_${tx.id}')">
+            return `<div class="transaction-card" onclick="openModal('tx_${tx.id}')">
                 <div class="tx-left">
-                    <div class="tx-icon ${tx.type}"><i class="${tx.icon}"></i></div>
-                    <div class="tx-info">
-                        <h4>${tx.name}</h4>
-                        <p>${tx.date}</p>
-                    </div>
+                    <div class="tx-icon ${tx.type}" style="font-size:20px">${tx.emoji}</div>
+                    <div class="tx-info"><h4>${tx.name}</h4><p>${tx.date}</p></div>
                 </div>
                 <div class="tx-amount ${cls}">${sign}$${abs}</div>
             </div>`;
@@ -222,112 +188,54 @@
 
     function openModal(type) {
         if (type === 'admin_panel') {
-            modalContent.innerHTML = `
-                <div class="modal-header">
-                    <span class="modal-title">👑 Console Administrateur</span>
-                    <button class="close-modal" onclick="closeModal()">✕</button>
-                </div>
-                <div class="modal-body">
-                    <label>Nom de la banque</label>
-                    <input class="input-field" id="edit-bank" value="${state.bankName}">
-                    
-                    <label>Solde disponible ($)</label>
-                    <input class="input-field" id="edit-balance" type="number" value="${state.balance}">
-                    
-                    <label>Tendance (ex: +$1,284.50 ce mois)</label>
-                    <input class="input-field" id="edit-trend" value="${state.trend}">
-                    
-                    <label>Numéro de carte</label>
-                    <input class="input-field" id="edit-card" value="${state.cardNumber}">
-                    
-                    <label>Badge (ex: PREMIER / VIP)</label>
-                    <input class="input-field" id="edit-badge" value="${state.badge}">
-                    
-                    <button class="btn-submit" onclick="saveAdminSettings()">💾 Enregistrer les modifications</button>
-                    <button class="btn-secondary" onclick="openModal('add_tx')">➕ Ajouter une transaction</button>
-                    <button class="btn-secondary" onclick="resetAdmin()" style="color:#fb7185">🔄 Réinitialiser par défaut</button>
-                </div>
-            `;
+            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">👑 Console Administrateur</span><button class="close-modal" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">
+                <label>Nom de la banque</label><input class="input-field" id="edit-bank" value="${state.bankName}">
+                <label>Solde disponible ($)</label><input class="input-field" id="edit-balance" type="number" value="${state.balance}">
+                <label>Tendance</label><input class="input-field" id="edit-trend" value="${state.trend}">
+                <label>Numéro de carte</label><input class="input-field" id="edit-card" value="${state.cardNumber}">
+                <label>Badge</label><input class="input-field" id="edit-badge" value="${state.badge}">
+                <button class="btn-submit" onclick="saveAdminSettings()">💾 Enregistrer</button>
+                <button class="btn-secondary" onclick="openModal('add_tx')">➕ Ajouter une transaction</button>
+                <button class="btn-secondary" onclick="resetAdmin()">🔄 Réinitialiser</button>
+            </div>`;
         } else if (type === 'add_tx') {
-            modalContent.innerHTML = `
-                <div class="modal-header">
-                    <span class="modal-title">➕ Nouvelle transaction</span>
-                    <button class="close-modal" onclick="closeModal()">✕</button>
-                </div>
-                <div class="modal-body">
-                    <label>Nom (ex: Netflix)</label>
-                    <input class="input-field" id="new-tx-name" placeholder="Nom du marchand">
-                    
-                    <label>Date / Heure</label>
-                    <input class="input-field" id="new-tx-date" placeholder="Aujourd'hui, 16:00" value="Aujourd'hui, 16:00">
-                    
-                    <label>Montant (- pour dépense, + pour revenu)</label>
-                    <input class="input-field" id="new-tx-amount" type="number" placeholder="-19.99">
-                    
-                    <label>Type d'icône (apple, salary, amazon)</label>
-                    <select class="input-field" id="new-tx-type">
-                        <option value="amazon">Dépense (rouge)</option>
-                        <option value="salary">Revenu (vert)</option>
-                        <option value="apple">Apple / Tech (rouge)</option>
-                    </select>
-                    
-                    <button class="btn-submit" onclick="addTransaction()">Ajouter la transaction</button>
-                    <button class="btn-secondary" onclick="openModal('admin_panel')">← Retour Admin</button>
-                </div>
-            `;
+            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">➕ Nouvelle transaction</span><button class="close-modal" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">
+                <input class="input-field" id="new-tx-name" placeholder="Nom (ex: Netflix)">
+                <input class="input-field" id="new-tx-date" placeholder="Date" value="Aujourd'hui, 16:00">
+                <input class="input-field" id="new-tx-amount" type="number" placeholder="-19.99">
+                <select class="input-field" id="new-tx-type">
+                    <option value="amazon">Dépense</option>
+                    <option value="salary">Revenu</option>
+                    <option value="apple">Tech</option>
+                </select>
+                <button class="btn-submit" onclick="addTransaction()">Ajouter</button>
+                <button class="btn-secondary" onclick="openModal('admin_panel')">← Retour</button>
+            </div>`;
         } else if (type.startsWith('tx_')) {
             const id = parseInt(type.replace('tx_', ''));
             const tx = state.transactions.find(t => t.id === id);
             if (!tx) return;
-            modalContent.innerHTML = `
-                <div class="modal-header">
-                    <span class="modal-title">${tx.name}</span>
-                    <button class="close-modal" onclick="closeModal()">✕</button>
-                </div>
-                <div class="modal-body">
-                    <p><strong>Montant :</strong> ${tx.amount >= 0 ? '+' : '-'}$${Math.abs(tx.amount).toFixed(2)}</p>
-                    <p><strong>Date :</strong> ${tx.date}</p>
-                    <button class="btn-submit" style="background:#e11d48;" onclick="deleteTransaction(${tx.id})">🗑️ Supprimer cette transaction (Admin)</button>
-                    <button class="btn-secondary" onclick="closeModal()">Fermer</button>
-                </div>
-            `;
-        } else if (type === 'all_transactions') {
-            modalContent.innerHTML = `
-                <div class="modal-header">
-                    <span class="modal-title">Toutes les transactions</span>
-                    <button class="close-modal" onclick="closeModal()">✕</button>
-                </div>
-                <div class="modal-body">
-                    ${state.transactions.map(t => `<p style="margin-bottom:8px">• <strong>${t.name}</strong> : ${t.amount >= 0 ? '+' : ''}$${t.amount.toFixed(2)}</p>`).join('')}
-                    <button class="btn-submit" onclick="openModal('add_tx')">➕ Ajouter</button>
-                </div>
-            `;
+            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">${tx.name}</span><button class="close-modal" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">
+                <p><strong>Montant :</strong> ${tx.amount >= 0 ? '+' : '-'}$${Math.abs(tx.amount).toFixed(2)}</p>
+                <p><strong>Date :</strong> ${tx.date}</p>
+                <button class="btn-submit" onclick="deleteTransaction(${tx.id})">🗑️ Supprimer (Admin)</button>
+                <button class="btn-secondary" onclick="closeModal()">Fermer</button>
+            </div>`;
         } else if (type === 'balance') {
-            modalContent.innerHTML = `
-                <div class="modal-header">
-                    <span class="modal-title">Détails du compte</span>
-                    <button class="close-modal" onclick="closeModal()">✕</button>
-                </div>
-                <div class="modal-body">
-                    <p><strong>Banque :</strong> ${state.bankName}</p>
-                    <p><strong>Statut :</strong> ${state.badge}</p>
-                    <p><strong>Numéro :</strong> ${state.cardNumber}</p>
-                    <p><strong>Solde :</strong> $${Number(state.balance).toLocaleString('en-US', {minimumFractionDigits:2})}</p>
-                    <button class="btn-submit" onclick="openModal('admin_panel')">👑 Modifier en mode Admin</button>
-                </div>
-            `;
+            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">Détails du compte</span><button class="close-modal" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">
+                <p><strong>Banque :</strong> ${state.bankName}</p>
+                <p><strong>Statut :</strong> ${state.badge}</p>
+                <p><strong>Numéro :</strong> ${state.cardNumber}</p>
+                <p><strong>Solde :</strong> $${Number(state.balance).toLocaleString('en-US', {minimumFractionDigits:2})}</p>
+                <button class="btn-submit" onclick="openModal('admin_panel')">👑 Modifier (Admin)</button>
+            </div>`;
         } else {
-            // Modales standards (Transfert, Paiement, Dépôt, Cartes, Sécurité, etc.)
-            modalContent.innerHTML = `
-                <div class="modal-header">
-                    <span class="modal-title">${type.toUpperCase()}</span>
-                    <button class="close-modal" onclick="closeModal()">✕</button>
-                </div>
-                <div class="modal-body">
-                    <p>Action ${type} exécutée en tant qu'Administrateur Principal.</p>
-                    <button class="btn-submit" onclick="closeModal()">Valider</button>
-                </div>
-            `;
+            modalContent.innerHTML = `<div class="modal-header"><span class="modal-title">${type.toUpperCase()}</span><button class="close-modal" onclick="closeModal()">✕</button></div>
+            <div class="modal-body"><p>Action ${type} exécutée en mode Admin.</p><button class="btn-submit" onclick="closeModal()">Valider</button></div>`;
         }
         modalOverlay.classList.add('active');
     }
@@ -338,39 +246,28 @@
         state.trend = document.getElementById('edit-trend').value;
         state.cardNumber = document.getElementById('edit-card').value;
         state.badge = document.getElementById('edit-badge').value;
-        saveState();
-        closeModal();
+        saveState(); closeModal();
     }
 
     function addTransaction() {
-        const name = document.getElementById('new-tx-name').value || 'Nouvelle transaction';
-        const date = document.getElementById('new-tx-date').value || 'Aujourd\'hui';
+        const name = document.getElementById('new-tx-name').value || 'Transaction';
+        const date = document.getElementById('new-tx-date').value;
         const amount = parseFloat(document.getElementById('new-tx-amount').value) || 0;
         const type = document.getElementById('new-tx-type').value;
-        const icon = type === 'salary' ? 'fa-solid fa-briefcase' : (type === 'apple' ? 'fa-brands fa-apple' : 'fa-brands fa-amazon');
-
-        state.transactions.unshift({ id: Date.now(), name, date, amount, icon, type });
+        const emoji = type === 'salary' ? '💼' : (type === 'apple' ? '🍎' : '📦');
+        state.transactions.unshift({ id: Date.now(), name, date, amount, emoji, type });
         state.balance += amount;
-        saveState();
-        closeModal();
+        saveState(); closeModal();
     }
 
     function deleteTransaction(id) {
         const tx = state.transactions.find(t => t.id === id);
-        if (tx) {
-            state.balance -= tx.amount;
-            state.transactions = state.transactions.filter(t => t.id !== id);
-            saveState();
-        }
+        if (tx) { state.balance -= tx.amount; state.transactions = state.transactions.filter(t => t.id !== id); saveState(); }
         closeModal();
     }
 
     function resetAdmin() {
-        if (confirm("Réinitialiser toutes les données ?")) {
-            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            saveState();
-            closeModal();
-        }
+        if (confirm("Réinitialiser ?")) { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); closeModal(); }
     }
 
     function closeModal() { modalOverlay.classList.remove('active'); }
@@ -381,7 +278,6 @@
         if (tab === 'Admin') openModal('admin_panel');
     }
 
-    // Initialisation
     renderAll();
 </script>
 </body>
